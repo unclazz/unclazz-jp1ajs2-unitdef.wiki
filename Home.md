@@ -10,7 +10,7 @@
 
 * [ユニット定義の読み取り](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Parsing-unit-definition)
 * [ユニット定義の情報取得](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Access-to-unit-information)
-* [ユニット定義パラメータ固有のアクセサ](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Using-parameter-specific-accessor)
+* [ユニット定義パラメータへのアクセス](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Using-parameter-accessor)
 * [ユニット定義のフォーマット](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Formatting-unit-definition)
 
 ## Unit/Unitsオブジェクト
