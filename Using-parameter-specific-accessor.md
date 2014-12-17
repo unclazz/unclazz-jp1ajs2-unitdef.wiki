@@ -1,4 +1,4 @@
-## ユニット定義パラメータ固有のアクセサ
+## ユニット定義パラメータへのアクセス
 
 [Wikiの最初のページ](https://github.com/mizukyf/jp1ajs2.unitdef/wiki)で触れたとおり、ユニット定義パラメータには`Unit#getParams(String)`メソッドを通じてアクセス可能です：
 
@@ -22,6 +22,8 @@ for (final Param ar : u.getParams("ar")) {
 }
 ```
 
+### プリミティブ値に特化したアクセサ・メソッド
+
 しかしあるパラメータが単一の値しかとらず、しかも文字列・数値・真偽値のいずれかであるとすれば、次に示すアクセサが利用できます：
 
 ```java
@@ -38,3 +40,15 @@ final Maybe<Boolean> maybeBool  = Params.getBoolValues(u, "paramName");
 これらのメソッドの中では、`Params.getBoolValues(Unit, String)`だけがすこし特殊です。
 このメソッドはパラメータの値が`"yes"`・`"y"`・`"on"`・`"true"`・`"t"`・`"1"`のとき`Boolean.TRUE`とみなし、
 反対に`"no"`・`"n"`・`"off"`・`"false"`・`"f"`・`"0"`のとき`Boolean.FALSE`とみなします。
+
+### 個別のユニット定義パラメータに特化したアクセサ・メソッド
+
+以上の一般的アクセサに加えて`jp1ajs2.unitdef`では、特定のユニット定義パラメータについて、
+固有のアクセサを用意しています。
+
+たとえば、`Params.getAnteroposteriorRelationships(Unit)`はユニット定義パラメータ`"ar"`の内容をもとに、
+下位ユニットの前後関係をあらわす`AnteroposteriorRelationship`オブジェクトを生成して返します。
+あるいはまた`Params.getStartDate(Unit)`はユニット定義パラメータ`"sd"`の内容をもとに、
+スケジュール情報を構成する要素の1つである"実行開始日"をあらわす`StartDate`オブジェクトを生成して返します。
+
+これらのアクセサ・メソッドについて詳しくは`Params`のドキュメンテーション・コメントを参照してください。
