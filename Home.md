@@ -6,6 +6,13 @@
 `jp1ajs2.unitdef`は、日立ソリューションズの製造・販売するJP1/AJS2のユニット定義情報をパースし、JavaオブジェクトとしてアクセスするためのAPIです。JP1/AJS2に関する各種ツールを構築する際の土台を提供することを意図して開発が行われています。
 このページではAPIを構成する主要オブジェクトについて触れています。
 
+また目的ごとに機能紹介のページが用意されています：
+
+* [ユニット定義の読み取り](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Parsing-unit-definition)
+* [ユニット定義の情報取得](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Access-to-unit-information)
+* [ユニット定義パラメータ固有のアクセサ](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Using-parameter-specific-accessor)
+* [ユニット定義のフォーマット](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Formatting-unit-definition)
+
 ## Unit/Unitsオブジェクト
 
 `Unit`はJP1/AJS2のユニット定義をあらわすオブジェクトです。
@@ -14,6 +21,8 @@
 そして下位ユニットの情報──にアクセスすることができます。
 
 `Units`はユニット定義情報の操作に関連するユーティリティ・クラスです。
+
+
 `Units.fromStream(InputStream)`とその同系統のメソッドは、各種の入力ソースから
 ユニット定義情報を読み取って`Unit`オブジェクトを返します。
 `Units`にはその他、下位ユニットや子孫ユニットを検索するためのメソッドや、
