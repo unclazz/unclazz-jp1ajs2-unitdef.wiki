@@ -12,7 +12,7 @@ final String unitName = u.getName();
 final UnitType unitType = u.getType();
 
 // 任意のユニット定義パラメータ`fd`にアクセス
-final Maybe<Param> fd = u.getParam("fd");
+final Maybe<Param> fd = u.getParams("fd");
 
 // 下位ユニットのユニット定義リストを取得
 final List<Unit> subUnits = u.getSubUnits();
@@ -21,7 +21,7 @@ final List<Unit> subUnits = u.getSubUnits();
 ユニット種別には非常に多くのバリエーションがあり、そのそれぞれに固有のユニット定義パラメータが存在します。それらのユニット定義パラメータはユニット種別にまったく固有の場合もあれば、複数のユニット種別で共通のものもあります。
 
 `jp1ajs2.unitdef`では、インターフェースがデフォルトのメソッド実装を持てないというJava 7以前の制約と、ユニット種別ごとにインターフェースを用意することによる名前空間の混乱とを考慮して、`Unit`オブジェクトを介したユニット定義パラメータへのアクセスをロー・レベルなものにとどめています。
-`Maybe<Param> fd = u.getParam("fd")`というコード例にあきらかなとおり、すべてのユニット種別に必須でないパラメータにアクセスする際は、パラメータ名を引数にして`Unit#getParam(String)`メソッドを呼出し、結果として返された`Maybe<T>`オブジェクトを介して、パラメータ情報にアクセスすることになります（後述）。
+`Maybe<Param> fd = u.getParams("fd")`というコード例にあきらかなとおり、すべてのユニット種別に必須でないパラメータにアクセスする際は、パラメータ名を引数にして`Unit#getParams(String)`メソッドを呼出し、結果として返された`Maybe<T>`オブジェクトを介して、パラメータ情報にアクセスすることになります（後述）。
 
 ## Maybe<T>を介したパラメータ・アクセス
 
@@ -38,7 +38,7 @@ final List<Unit> subUnits = u.getSubUnits();
 
 ```java
 // パラメータを名前指定で取得する
-final Maybe<Param> fd = u.getParam("fd");
+final Maybe<Param> fd = u.getParams("fd");
 
 // "存在しない"状態のチェック
 fd.isNothing(); // パラメータが宣言されていない場合 => true
@@ -56,7 +56,7 @@ fd.get(0); // （同上） => Param
 `Maybe<T>`は`Iterable<T>`を実装しているので以下のような利用方法もできます：
 
 ```java
-for (final Param el : u.getParam("el")) {
+for (final Param el : u.getParams("el")) {
     // "el"が1つでも宣言されていればこのブロックが実行される
     // ここで実際に"el"パラメータにアクセスするコードを書く
 }
