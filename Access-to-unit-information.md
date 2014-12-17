@@ -53,10 +53,10 @@ fd.isMultiple(); // パラメータが複数宣言されている場合 => true
 fd.get(0); // （同上） => Param
 ```
 
-`Maybe<T>`は`Iterable<T>`を実装しているので以下のような利用もできます：
+`Maybe<T>`は`Iterable<T>`を実装しているので以下のような利用方法もできます：
 
 ```java
-for (final Param el : u.getParam("el") {
+for (final Param el : u.getParam("el")) {
     // "el"が1つでも宣言されていればこのブロックが実行される
     // ここで実際に"el"パラメータにアクセスするコードを書く
 }
