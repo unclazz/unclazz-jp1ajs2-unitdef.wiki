@@ -7,10 +7,13 @@
 ```java
 // ユニット属性パラメータにアクセス
 final String unitName = u.getName();
+
 // 必須のユニット定義パラメータ`ty`にアクセス
 final UnitType unitType = u.getType();
+
 // 任意のユニット定義パラメータ`fd`にアクセス
 final Maybe<Param> fd = u.getParam("fd");
+
 // 下位ユニットのユニット定義リストを取得
 final List<Unit> subUnits = u.getSubUnits();
 ```
