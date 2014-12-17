@@ -17,4 +17,4 @@ final Unit u2 = Units.fromFile(new File("/path/to/unit-defs"));
 これらのメソッドにはキャラクターセット`Charset`を第2引数にとるバージョンが用意されています。
 
 経験上のことでいうと、JP1/AJS2からエクスポートした定義情報ファイルは`Windows-31J`で作成されているようですから、
-実際の使用シーンでは`Charset.forName(...)`でキャラクターセットを指定することになります。
+実際の使用シーンでは`Charset.forName(...)`でキャラクターセットを指定することになるでしょう。
