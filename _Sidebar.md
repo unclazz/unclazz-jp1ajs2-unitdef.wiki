@@ -1,5 +1,7 @@
-* [ホーム](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/)
+* [プロジェクト・ホーム](https://github.com/mizukyf/jp1ajs2.unitdef)
+* [APIの概要](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/)
 * [ユニット定義の読み取り](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Parsing-unit-definition)
 * [ユニット定義の情報取得](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Access-to-unit-information)
 * [パラメータへのアクセス](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Using-parameter-accessor)
 * [ユニット定義のフォーマット](https://github.com/mizukyf/jp1ajs2.unitdef/wiki/Formatting-unit-definition)
+* [リリース一覧](https://github.com/mizukyf/jp1ajs2.unitdef/releases)
