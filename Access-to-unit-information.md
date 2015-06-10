@@ -12,7 +12,7 @@ final String unitName = u.getName();
 final UnitType unitType = u.getType();
 
 // 任意のユニット定義パラメータ`fd`にアクセス
-final Maybe<Param> fd = u.getParams("fd");
+final Optional<Param> fd = u.getParams("fd");
 
 // 下位ユニットのユニット定義リストを取得
 final List<Unit> subUnits = u.getSubUnits();
@@ -21,46 +21,7 @@ final List<Unit> subUnits = u.getSubUnits();
 ユニット種別には非常に多くのバリエーションがあり、そのそれぞれに固有のユニット定義パラメータが存在します。それらのユニット定義パラメータはユニット種別にまったく固有の場合もあれば、複数のユニット種別で共通のものもあります。
 
 `jp1ajs2.unitdef`では、インターフェースがデフォルトのメソッド実装を持てないというJava 7以前の制約と、ユニット種別ごとにインターフェースを用意することによる名前空間の混乱とを考慮して、`Unit`オブジェクトを介したユニット定義パラメータへのアクセスをロー・レベルなものにとどめています。
-`Maybe<Param> fd = u.getParams("fd")`というコード例にあきらかなとおり、すべてのユニット種別に必須でないパラメータにアクセスする際は、パラメータ名を引数にして`Unit#getParams(String)`メソッドを呼出し、結果として返された`Maybe<T>`オブジェクトを介して、パラメータ情報にアクセスすることになります（後述）。
-
-## Maybe<T>を介したパラメータ・アクセス
-
-`jp1ajs2.unitdef`において各種メソッドの戻り値として登場する`Maybe<T>`は、以下の3種の状態を示すためのオブジェクトです：
-
-* ある値が"存在しない"状態
-* ある値が"1つだけ存在する"状態
-* ある値が"2つ以上存在する"状態
-
-ご察しの通り、`Maybe<T>`はHaskellなどの関数型言語における同名のオブジェクトを念頭において用意されています。
-それらの言語では`Maybe<T>`は2種の状態──ある値が存在しないかさもなくば1つだけ存在することを表わすものですが、
-`jp1ajs2.unitdef`ではこれを拡張し、"2つ以上存在する"状態も表わすことができるようにしています。
-意味論を別にすれば、これは実際上`List<T>`とほとんど変わりありません。
-
-```java
-// パラメータを名前指定で取得する
-final Maybe<Param> fd = u.getParams("fd");
-
-// "存在しない"状態のチェック
-fd.isNothing(); // パラメータが宣言されていない場合 => true
-fd.get(); // （同上） => null
-
-// "1つだけ存在する"状態のチェック
-fd.isOne(); // パラメータが1つだけ宣言されている場合 => true
-fd.get(); // （同上） => Param
-
-// "2つ以上存在する"状態のチェック
-fd.isMultiple(); // パラメータが複数宣言されている場合 => true
-fd.get(0); // （同上） => Param
-```
-
-`Maybe<T>`は`Iterable<T>`を実装しているので以下のような利用方法もできます：
-
-```java
-for (final Param el : u.getParams("el")) {
-    // "el"が1つでも宣言されていればこのブロックが実行される
-    // ここで実際に"el"パラメータにアクセスするコードを書く
-}
-```
+`List<Param> fd = u.getParams("fd")`というコード例にあきらかなとおり、すべてのユニット種別に必須でないパラメータにアクセスする際は、パラメータ名を引数にして`Unit#getParams(String)`メソッドを呼出し、結果として返された`List<T>`オブジェクトを介して、パラメータ情報にアクセスすることになります。
 
 ## 下位ユニットと子孫ユニットへのアクセス
 
@@ -76,12 +37,4 @@ final Maybe<Unit> maybeSubUnits = u.getSubUnits("subUnitName");
 
 // 名前指定で子孫ユニットを取得する
 final Maybe<Unit> maybeDescendents = u.getDescendentUnits("subUnitName");
-```
-
-当該ユニットとその子孫ユニットに次々アクセスしたいときには次のコードも有効です：
-
-```java
-for (final Unit u : Units.fromString("...")) {
-    // ここで個別のユニットにアクセスするコードを記述
-}
 ```
