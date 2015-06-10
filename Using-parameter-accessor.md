@@ -3,7 +3,7 @@
 [Wikiの最初のページ](https://github.com/mizukyf/jp1ajs2.unitdef/wiki)で触れたとおり、ユニット定義パラメータには`Unit#getParams(String)`メソッドを通じてアクセス可能です：
 
 ```java
-final List<Param> maybeSc = u.getParams("sc");
+final List<Param> scList = u.getParams("sc");
 ```
 
 ユニット定義パラメータはパラメータ自体が複数宣言されていることがあり、かつまた、あるパラメータの値はカンマ区切りで複数の値を持つことができ、おまけにその個別の値は文字列や数値といったプリミティブ値だけでなくタプルもどきのこともあります。
