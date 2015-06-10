@@ -12,7 +12,7 @@ u.toString(); // => "unit=...;{...}"
 ```java
 final Unit u = ...;
 final OutputSteam out = new FileOutputStream("/path/to/output-file");
-Units.toStream(u, out, Charset.forName("Windows-31J"));
+Units.writeToStream(u, out, Charset.forName("Windows-31J"));
 out.close();
 ```
 
