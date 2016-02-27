@@ -1,4 +1,4 @@
-# `unclazz-jp1ajs2-unitdef`のWikiにようこそ！
+# Wikiにようこそ！
 
 このWikiでは、プロジェクトの`README.md`に書いてある以上のこと──APIに含まれる個別の機能について説明しています。
 なお、もしまだ`README.md`をご覧になられていないのであればまずはそちらのご一読をおすすめします。
@@ -58,7 +58,7 @@ JP1/AJS2のユニット定義は、ユニットをノードとする木構造と
 そして`Parameter#getValue(int)`メソッドを呼び出すとパラメータ値をあらわす`ParameterValue`インターフェースが得られます。
 
 `ParameterValue`には3つの値のかたち──文字シーケンス、
-二重引用符で囲われた文字シーケンス、そしてタプルのしずれか──をとります。
+二重引用符で囲われた文字シーケンス、そしてタプル──のいずれかをとります。
 `ParameterValue`が提供するメソッドを通じてこれらのデータにアクセスすることができます。
 
 ## UnitQuery/ParameterQuery/ParameterValueQuery
